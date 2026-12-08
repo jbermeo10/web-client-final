@@ -1,0 +1,587 @@
+<!-- DOCTYPE: tells the browser this is an HTML5 document (standards mode, not "quirks mode"). -->
+<!DOCTYPE html>
+
+<!-- html: root element. lang="en" declares the language of the content; it is used by search engines,
+     automatic translators and screen readers (to pronounce the text correctly). -->
+<html lang="en">
+
+<!-- head: information ABOUT the page (metadata). Nothing in here is shown in the page body. -->
+<head>
+    <!-- charset: character encoding. UTF-8 supports accents, ñ, emojis, etc. -->
+    <meta charset="UTF-8">
+
+    <!-- viewport: essential for mobile phones. Makes the page width match the real device width
+         and sets the initial zoom to 100%. Without it, media queries do not work properly on mobile. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- description: short summary of the page. Google usually shows it under the title in search results (SEO). -->
+    <meta name="description" content="José Bermeo - Senior Radio Frequency Engineer. Wireless network deployment, data analytics and web development.">
+
+    <!-- title: text shown on the browser tab and as the blue title in search results (very important for SEO). -->
+    <title>José Bermeo | Senior RF Engineer</title>
+
+    <!-- icon (favicon): the small icon shown on the browser tab. Here we use the antenna logo (SVG). -->
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+
+    <!-- Stylesheets: one per feature, matching the JavaScript files (main / countdown / game).
+         Order matters: when two rules have the same priority, the one in the file loaded later wins. -->
+    <!-- main.css: general styles: color variables (:root), reset, typography, layout (menu, hero,
+         grids, footer, responsive and print) and components (cards, buttons, tags, hover effects).
+         It goes first because it defines the variables the other two files use. -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- countdown.css: fixed top bar with the countdown to 2027. -->
+    <link rel="stylesheet" href="assets/css/countdown.css">
+    <!-- game.css: game styles, scoped under the .game class so they do not affect the rest of the page. -->
+    <link rel="stylesheet" href="assets/css/game.css">
+</head>
+
+<!--
+    ======================= SEMANTIC TAGS (HTML5) =======================
+    <aside>, <header>, <nav>, <main>, <section>, <article> and <footer> look
+    EXACTLY like a <div>: without CSS they have no special styling.
+    The difference is MEANING: they tell the browser, Google and screen readers
+    (used by blind people) what role each block plays.
+
+    Do they help SEO? Yes, but indirectly and moderately: they help Google
+    understand what the main content is (<main>), what is navigation (<nav>)
+    and what are independent pieces (<article>). For SEO, the <title>, the meta
+    description, a single <h1>, well-ordered h2/h3 headings and image alt text
+    matter more. Where they help a lot is ACCESSIBILITY: a screen reader lets
+    the user "jump to the menu" or "jump to the main content".
+    Each one is explained below where it first appears.
+    =====================================================================
+-->
+
+<!-- body: everything that is visible on the page. -->
+<body>
+    <!-- ===== New Year 2027 countdown (fixed top bar) ===== -->
+    <!-- <aside>: "complementary" content, related to the page but not essential to its main topic
+         (sidebars, notices, ads...). The countdown is an extra, not part of the résumé,
+         so it goes in an <aside> outside of <main>.
+         aria-label: gives the block a name for screen readers (not visible on screen). -->
+    <aside class="countdown-bar" aria-label="Countdown to New Year 2027">
+        <span class="countdown-title" id="countdown-title">🎆 Countdown to 2027</span>
+        <!-- Each .countdown-unit is a small box (days, hours, min, sec). The "--" are placeholders:
+             countdown.js replaces them every second using the ids cd-days, cd-hours, etc. -->
+        <div class="countdown" id="countdown">
+            <div class="countdown-unit"><span class="countdown-value" id="cd-days">--</span><span class="countdown-label">days</span></div>
+            <div class="countdown-unit"><span class="countdown-value" id="cd-hours">--</span><span class="countdown-label">hrs</span></div>
+            <div class="countdown-unit"><span class="countdown-value" id="cd-minutes">--</span><span class="countdown-label">min</span></div>
+            <div class="countdown-unit"><span class="countdown-value" id="cd-seconds">--</span><span class="countdown-label">sec</span></div>
+        </div>
+        <!-- Today's date (written by countdown.js). Hidden on narrow screens. -->
+        <span class="countdown-date" id="countdown-date"></span>
+    </aside>
+
+    <!-- ===== Navigation menu (fixed below the countdown) ===== -->
+    <!-- <header>: header of the page (or of a section/article). It usually holds the logo and menu. -->
+    <header class="site-header">
+        <!-- <nav>: block of main navigation links. Screen readers announce it as
+             "navigation" and let the user jump straight to it. -->
+        <nav class="site-nav" aria-label="Main navigation">
+            <!-- Logo + name. href="#top" goes back to the start (the element with id="top", the hero). -->
+            <a class="brand" href="#top" aria-label="José Bermeo - back to top">
+                <!-- Logo drawn in SVG (vector graphic written as code): an antenna emitting waves.
+                     aria-hidden="true": it is decorative, so screen readers ignore it.
+                     The logo-* classes let main.css color and animate it. -->
+                <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+                    <circle cx="20" cy="20" r="19" class="logo-bg"/>
+                    <path class="logo-waves logo-w1" d="M14 15a8.5 8.5 0 0 0 0 10M26 15a8.5 8.5 0 0 1 0 10"/>
+                    <path class="logo-waves logo-w2" d="M10.5 11.5a13.5 13.5 0 0 0 0 17M29.5 11.5a13.5 13.5 0 0 1 0 17"/>
+                    <circle cx="20" cy="20" r="2.6" class="logo-dot"/>
+                    <path class="logo-mast" d="M20 22.5 15.5 33M20 22.5 24.5 33M17 29.5h6"/>
+                </svg>
+                <span class="brand-text">José <strong>Bermeo</strong></span>
+            </a>
+            <!-- Hamburger button ☰: only visible on narrow screens (see main.css).
+                 main.js uses it to open/close the menu. aria-expanded says whether it is open;
+                 .sr-only is invisible text that screen readers still read. -->
+            <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+                <span class="sr-only">Toggle menu</span>☰
+            </button>
+            <!-- Internal links: each href="#id" scrolls to the section with that id. -->
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#game">Game</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- <main>: the MAIN and unique content of the page (there must be only one).
+         Google and screen readers know the important content is here. -->
+    <main>
+        <!-- ===== Hero (introduction: photo, name, role and buttons) ===== -->
+        <!-- <section>: groups content about the same TOPIC and normally has its own heading (h1/h2).
+             It is like a chapter of the page: "Skills", "Experience", "Education"...
+             If a block has no clear topic/heading, a <div> is the right choice. -->
+        <section class="hero" id="top">
+            <!-- Photo. alt = alternative text: read by screen readers, shown if the image fails
+                 to load, and used by Google to understand the image (SEO). -->
+            <div class="hero-photo">
+                <img src="assets/images/lake.jpg" alt="José Bermeo">
+            </div>
+            <div class="hero-text">
+                <p class="hero-greeting">Hello! I'm</p>
+                <!-- <h1>: the most important heading of the page. There should be only one (key for SEO). -->
+                <h1>José Bermeo</h1>
+                <p class="hero-role">Senior Radio Frequency Engineer</p>
+
+                <!-- Scrolling text strip (modern replacement for <marquee>, which is obsolete).
+                     The animation lives in main.css. aria-hidden: hidden from screen readers
+                     because the text is duplicated. -->
+                <div class="ticker" aria-hidden="true">
+                    <div class="ticker-track">
+                        <span>Wireless Network Deployment</span>
+                        <span>Data Analytics</span>
+                        <span>Project Management</span>
+                        <span>5G-NR · LTE · UMTS · GSM</span>
+                        <span>Web Client Development</span>
+                        <!-- duplicated for a seamless loop -->
+                        <span>Wireless Network Deployment</span>
+                        <span>Data Analytics</span>
+                        <span>Project Management</span>
+                        <span>5G-NR · LTE · UMTS · GSM</span>
+                        <span>Web Client Development</span>
+                    </div>
+                </div>
+
+                <!-- Location and personal website.
+                     target="_blank": opens the link in a new tab.
+                     rel="noopener": security measure for links that open a new tab. -->
+                <ul class="hero-meta">
+                    <li>📍 Montréal, Québec, Canada</li>
+                    <li>🌐 <a href="https://jdavid-portfolio.netlify.app/" target="_blank" rel="noopener">jdavid-portfolio.netlify.app</a></li>
+                </ul>
+
+                <!-- Call-to-action buttons: <a> links styled as buttons (.btn) that scroll to a section. -->
+                <div class="hero-actions">
+                    <a class="btn" href="#contact">Get in touch</a>
+                    <a class="btn btn-outline" href="#experience">View experience</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Career highlights (4 cards) ===== -->
+        <!-- Each number starts at 0 and main.js animates it up to the data-target value.
+             data-*: custom attributes that store data for JavaScript to read (el.dataset.target).
+             .card-hover: class that adds the shadow + grow effect on mouse hover. -->
+        <section class="stats-strip" aria-label="Career highlights">
+            <div class="stat card-hover"><span class="stat-number" data-target="15">0</span><span class="stat-plus">+</span><p>Years in telecom</p></div>
+            <div class="stat card-hover"><span class="stat-number" data-target="10">0</span><span class="stat-plus">+</span><p>Projects delivered</p></div>
+            <div class="stat card-hover"><span class="stat-number" data-target="3">0</span><p>Languages spoken</p></div>
+            <div class="stat card-hover"><span class="stat-number" data-target="8">0</span><p>Countries visited</p></div>
+        </section>
+
+        <!-- ===== Professional summary ===== -->
+        <!-- .reveal: the section fades in while scrolling (enabled by main.js).
+             id="about": target of the "About" menu link. -->
+        <section class="section reveal" id="about">
+            <!-- <h2>: heading of each section. Hierarchy: h1 (name) > h2 (sections) > h3 (cards). -->
+            <h2 class="section-title">Professional Summary</h2>
+            <!-- Card (.card) holding the summary text. -->
+            <div class="card card-hover">
+                <p>
+                    Radio Frequency engineer with extensive experience in large-scale network operations,
+                    systems analysis and technical implementation across complex telecom infrastructures.
+                    Skilled in performance monitoring, data analysis, troubleshooting and infrastructure
+                    integration within multi-technology environments including <strong>LTE, 5G and IP-based systems</strong>.
+                </p>
+                <p>
+                    Experienced in coordinating with cross-functional technical teams and customer stakeholders
+                    to diagnose system issues, implement configuration changes and improve service reliability.
+                    Strong background in data analysis, technical documentation and operational reporting, with
+                    working knowledge of <strong>SQL, scripting and system monitoring tools</strong>.
+                </p>
+                <p>
+                    Seeking to leverage my technical expertise, analytical skills and customer-oriented approach
+                    to support system implementation and technical operations in technology-driven organizations.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== Technical skills ===== -->
+        <section class="section reveal" id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <!-- .skills-grid: CSS Grid that arranges the cards in 3, 2 or 1 columns depending on the width. -->
+            <div class="skills-grid">
+                <!-- <article>: INDEPENDENT content that would make sense on its own, outside the page
+                     (a blog post, a news story, a product, a card...).
+                     Difference with <section>: section = a topic of the page; article = a self-contained piece.
+                     Here every skill, job and education card is an <article>. -->
+                <!-- Card: networks. Each <li> inside .tags is displayed as a "pill". -->
+                <article class="card card-hover skill-card">
+                    <h3>📡 Systems &amp; Network Technologies</h3>
+                    <ul class="tags">
+                        <li>5G-NR</li><li>LTE</li><li>UMTS</li><li>GSM</li>
+                        <li>IP networking</li><li>Telecom service delivery</li>
+                        <li>Deployment &amp; optimization</li><li>KPI monitoring</li>
+                    </ul>
+                </article>
+                <!-- Card: systems integration and data analysis -->
+                <article class="card card-hover skill-card">
+                    <h3>📊 Systems Integration &amp; Data Analysis</h3>
+                    <ul class="tags">
+                        <li>Troubleshooting</li><li>System impact analysis</li>
+                        <li>Service integration</li><li>SQL</li><li>Python</li><li>VBA</li><li>Automation</li>
+                    </ul>
+                </article>
+                <!-- Card: tools and platforms -->
+                <article class="card card-hover skill-card">
+                    <h3>🛠️ Tools &amp; Platforms</h3>
+                    <ul class="tags">
+                        <li>Nokia NetAct</li><li>Huawei U-2000</li><li>ZTE NetNumen</li>
+                        <li>AWS S3</li><li>AWS Athena</li><li>AWS Glue</li>
+                        <li>VS Code</li><li>Postico</li>
+                        <li>Git/GitHub</li><li>MS Office</li><li>Google Drive</li><li>Linux</li>
+                        <li>Google Earth</li><li>MapInfo</li><li>QGIS</li><li>BMC Remedy</li>
+                    </ul>
+                </article>
+                <!-- Card: software and development -->
+                <article class="card card-hover skill-card">
+                    <h3>💻 Software &amp; Development</h3>
+                    <ul class="tags">
+                        <li>OOP</li><li>Python</li><li>C#</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li>
+                        <li>APIs</li><li>PostgreSQL</li><li>MATLAB</li><li>VHDL</li>
+                    </ul>
+                </article>
+                <!-- Card: project implementation and coordination -->
+                <article class="card card-hover skill-card">
+                    <h3>📋 Project Implementation &amp; Coordination</h3>
+                    <ul class="tags">
+                        <li>Agile</li><li>Stakeholder coordination</li><li>Technical documentation</li>
+                        <li>Project reporting</li><li>Issue tracking</li><li>Link budget</li>
+                        <li>Drive test analysis</li><li>Traffic dimensioning</li>
+                    </ul>
+                </article>
+                <!-- Card: languages. Each bar (.level) is filled according to its inline width (100%, 85%, 30%). -->
+                <article class="card card-hover skill-card">
+                    <h3>🌎 Languages</h3>
+                    <ul class="language-list">
+                        <li><span>Spanish</span><span class="level"><span style="width: 100%"></span></span><small>Native</small></li>
+                        <li><span>English</span><span class="level"><span style="width: 85%"></span></span><small>Professional</small></li>
+                        <li><span>French</span><span class="level"><span style="width: 30%"></span></span><small>Basic</small></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Professional experience ===== -->
+        <!-- Every job card follows the same structure:
+             <header> with role, company, location and dates → description paragraph →
+             "Show..." button → list of achievements (hidden until clicked; main.js opens/closes it). -->
+        <section class="section reveal" id="experience">
+            <h2 class="section-title">Professional Experience</h2>
+
+            <div class="timeline">
+                <!-- Card: Ookla (current job). .job-current paints the orange border;
+                     .badge is the "CURRENT" label. -->
+                <article class="card card-hover job job-current">
+                    <!-- A <header> can also go INSIDE an article: it is the header of that card. -->
+                    <header class="job-header">
+                        <div>
+                            <h3>RAN Wireless Network Analyst Engineer <span class="badge">Current</span></h3>
+                            <p class="job-company">Ookla – Emapta Colombia</p>
+                        </div>
+                        <p class="job-meta">Remote, Colombia<br><span>AUG 2026 – Present</span></p>
+                    </header>
+                    <p>
+                        Turn large-scale crowdsourced network performance data from Ookla tools into clear,
+                        data-driven reports. Build cloud-based data workflows on AWS to query, post-process and
+                        analyze wireless network datasets, delivering tailored insights for different business
+                        and engineering use cases.
+                    </p>
+                    <!-- Button that shows/hides the next list. type="button" prevents it from acting as "submit". -->
+                    <button class="job-toggle" type="button" aria-expanded="false">Show highlights</button>
+                    <ul class="job-achievements">
+                        <li>Develop <strong>Python</strong> scripts and <strong>SQL</strong> queries to extract, clean and transform network performance data at scale.</li>
+                        <li>Query and process datasets stored in <strong>Amazon S3</strong> using <strong>Athena</strong> and <strong>Glue</strong>, building repeatable post-processing pipelines.</li>
+                        <li>Produce analytical reports and executive presentations (Excel, PowerPoint, Word) covering coverage, speed and network experience benchmarks.</li>
+                        <li>Apply RAN engineering expertise to interpret results, validate data quality and explain the "why" behind network performance trends.</li>
+                        <li>Automate recurring reporting tasks to shorten delivery times and reduce manual effort.</li>
+                    </ul>
+                    <!-- Tools used in this job, shown as pills. -->
+                    <ul class="tags job-tags" aria-label="Tools used">
+                        <li>Python</li><li>SQL</li><li>AWS S3</li><li>Athena</li><li>Glue</li>
+                        <li>Postico</li><li>VS Code</li><li>MS Office</li><li>Google Drive</li>
+                    </ul>
+                </article>
+
+                <!-- Card: Amdocs -->
+                <article class="card card-hover job">
+                    <header class="job-header">
+                        <div>
+                            <h3>Senior RF Implementation &amp; Data Analyst Engineer</h3>
+                            <p class="job-company">Amdocs – Consultant for Claro Colombia (LCS &amp; MSI)</p>
+                        </div>
+                        <p class="job-meta">Remote, Colombia<br><span>SEP 2022 – APR 2025</span></p>
+                    </header>
+                    <p>
+                        Provided technical consulting and implementation support for the optimization and expansion
+                        of large-scale cellular network infrastructure based on Nokia technologies. Monitored and
+                        analyzed KPIs across UMTS, LTE, VoLTE and 5G-NR systems, presenting analysis, progress and
+                        recommendations to customer technical teams.
+                    </p>
+                    <button class="job-toggle" type="button" aria-expanded="false">Show achievements</button>
+                    <ul class="job-achievements">
+                        <li>Led spectrum refarming from GSM/UMTS to LTE, achieving up to <strong>40%</strong> user throughput improvement in 1900 MHz and <strong>22%</strong> in 2600 MHz.</li>
+                        <li>Supported the nationwide deployment of a new LTE 850 MHz carrier across rural areas, increasing downlink throughput by approximately <strong>10%</strong>.</li>
+                        <li>Implemented MIMO 4x2 and Carrier Aggregation, increasing throughput by up to <strong>5%</strong> without additional hardware investment.</li>
+                        <li>Designed parameter strategies to migrate traffic from LTE to newly deployed 5G NR nodes, confirmed by crowdsourcing tools.</li>
+                    </ul>
+                </article>
+
+                <!-- Card: Nokia (Medellín) -->
+                <article class="card card-hover job">
+                    <header class="job-header">
+                        <div>
+                            <h3>Senior RF Network Engineer</h3>
+                            <p class="job-company">Nokia – Consultant for Claro Colombia (MSI &amp; OSC Telecoms)</p>
+                        </div>
+                        <p class="job-meta">Medellín, Colombia<br><span>APR 2015 – NOV 2021</span></p>
+                    </header>
+                    <p>
+                        Technical consulting and implementation support for the optimization and expansion of Nokia and
+                        Huawei cellular networks across the Northwestern region of Colombia, analyzing accessibility,
+                        retainability, capacity, throughput and traffic across 2G, 3G and 4G.
+                    </p>
+                    <button class="job-toggle" type="button" aria-expanded="false">Show achievements</button>
+                    <ul class="job-achievements">
+                        <li>Performed initial tuning and optimization of more than <strong>215</strong> newly deployed UMTS sites.</li>
+                        <li>Led multi-technology cluster optimization in Medellín: <strong>+9%</strong> accessibility, <strong>+31%</strong> retainability and <strong>+25%</strong> circuit-switched traffic.</li>
+                        <li>Delivered more than <strong>170</strong> LTE 700 MHz overlays in rural and underserved areas.</li>
+                        <li>Contributed to Claro Colombia's recognition by OpenSignal for the best 4G coverage experience in Colombia.</li>
+                    </ul>
+                </article>
+
+                <!-- Card: Huawei & ZTE (Quito) -->
+                <article class="card card-hover job">
+                    <header class="job-header">
+                        <div>
+                            <h3>Network RF Optimization Consultant</h3>
+                            <p class="job-company">Huawei &amp; ZTE – Consultant for CNT &amp; Telefónica Ecuador (OSC Telecoms)</p>
+                        </div>
+                        <p class="job-meta">Quito, Ecuador<br><span>APR 2013 – FEB 2014</span></p>
+                    </header>
+                    <p>
+                        Technical consulting and data analysis for the optimization of UMTS/HSPA+ networks of CNT EP and
+                        Telefónica, through KPI analysis, drive test evaluation and technical reporting.
+                    </p>
+                    <button class="job-toggle" type="button" aria-expanded="false">Show achievements</button>
+                    <ul class="job-achievements">
+                        <li>Led cluster optimization for CNT's network in Quito, improving UMTS accessibility, retainability and traffic.</li>
+                        <li>Supported Telefónica Ecuador's network swap from Nokia to ZTE in Guayaquil, Ambato and Manta.</li>
+                        <li>Developed automated data processing tools with Excel and Access VBA macros to analyze OSS statistics.</li>
+                    </ul>
+                </article>
+
+                <!-- Card: Nokia (Latin America) -->
+                <article class="card card-hover job">
+                    <header class="job-header">
+                        <div>
+                            <h3>RF Planning &amp; Optimization Engineer</h3>
+                            <p class="job-company">Nokia – Consultant for projects across Latam (MSI)</p>
+                        </div>
+                        <p class="job-meta">Colombia, Ecuador &amp; Mexico<br><span>MAY 2006 – MAY 2011</span></p>
+                    </header>
+                    <p>
+                        RF planning, implementation and optimization support for UMTS and early GSM networks across
+                        Latin America for operators including Claro and Telefónica.
+                    </p>
+                    <button class="job-toggle" type="button" aria-expanded="false">Show achievements</button>
+                    <ul class="job-achievements">
+                        <li>Led nationwide deployment of GSM optimization features for Claro Colombia, improving spectral efficiency by up to <strong>15%</strong>.</li>
+                        <li>Implemented similar features in Telefónica México's GSM network, improving spectral efficiency by about <strong>8%</strong>.</li>
+                        <li>Supported deployment and integration of more than <strong>130</strong> base stations and repeaters in Ecuador.</li>
+                        <li>Implemented DFCA in high-density clusters in Guayaquil, improving spectral efficiency by over <strong>15%</strong>.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Education and awards ===== -->
+        <section class="section reveal" id="education">
+            <h2 class="section-title">Education &amp; Awards</h2>
+
+            <!-- Card: LaSalle College (current studies). Full width and compact:
+                 details on the left, relevant coursework as pills on the right. -->
+            <article class="card card-hover edu edu-current">
+                <div class="edu-current-info">
+                    <span class="edu-years">SEP 2026 – Present</span>
+                    <h3>ACS/AEC – Information Technology Programmer-Analyst</h3>
+                    <p>LaSalle College · Montréal, Québec, Canada</p>
+                    <p class="edu-note">Full-time · 1,860 hours · 4 semesters</p>
+                </div>
+                <ul class="tags edu-tags" aria-label="Relevant coursework">
+                    <li>Algorithms &amp; Programming</li><li>C#</li><li>Computer Architecture</li>
+                    <li>Software Dev Tools</li><li>Web Development</li><li>Git/GitHub</li>
+                </ul>
+            </article>
+
+            <!-- .two-col: 2 columns on wide screens, 1 column on phones. -->
+            <div class="two-col">
+                <!-- Left column: university degrees -->
+                <div class="edu-list">
+                    <!-- Card: Master's degree (Stony Brook) -->
+                    <article class="card card-hover edu">
+                        <span class="edu-years">2011 – 2012</span>
+                        <h3>Master of Science in Electrical Engineering</h3>
+                        <p>Stony Brook University · New York, USA</p>
+                        <p class="edu-gpa">GPA 3.9 / 4</p>
+                    </article>
+                    <!-- Card: Bachelor's degree (ESPOL) -->
+                    <article class="card card-hover edu">
+                        <span class="edu-years">2002 – 2007</span>
+                        <h3>Bachelor's Degree in Electronics &amp; Telecom Engineering</h3>
+                        <p>ESPOL · Guayaquil, Ecuador</p>
+                        <p class="edu-gpa">GPA 9.03 / 10</p>
+                    </article>
+                </div>
+
+                <!-- Right column - Card: activities and awards -->
+                <article class="card card-hover awards">
+                    <h3>🏆 Activities &amp; Awards</h3>
+                    <ul>
+                        <li><strong>Teaching Assistant</strong>, Electromagnetics and Transmission Line Theory — Stony Brook University, 2012</li>
+                        <li><strong>Fulbright graduate scholarship</strong>, Fulbright Commission Ecuador, 2011 – 2012</li>
+                        <li><strong>"Equidad y Excelencia" academic scholarship</strong>, ESPOL, 2003 – 2006</li>
+                        <li><strong>Full tuition waiver</strong>, Electrical Engineering Department — ESPOL, 2002 – 2006</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Game: Number Guessing Game ===== -->
+        <!-- All the logic lives in game.js, which finds the elements by id
+             (setup-form, max-threshold, guess-section, feedback, history...). If you rename an id here,
+             you must rename it in game.js as well. -->
+        <section class="section reveal" id="game">
+            <h2 class="section-title">Take a Break: Number Guessing Game</h2>
+            <div class="game">
+                <div class="game-intro">
+                    <p>Choose a maximum number. The computer picks a random number between 1 and that maximum,
+                        and you try to guess it.</p>
+                    <p>If you guess it, you win! Otherwise, the computer tells you whether the number is higher or lower.</p>
+                </div>
+
+                <!-- Card 1 - Setup: the player chooses the maximum number.
+                     novalidate: turns off the browser's built-in validation messages; game.js shows its own.
+                     <label for="...">: clicking the text focuses the input with that id (accessibility).
+                     aria-live="polite": screen readers announce error messages when they appear. -->
+                <form id="setup-form" class="game-card" novalidate>
+                    <label for="max-threshold">Enter maximum threshold:</label>
+                    <div class="game-row">
+                        <input type="number" id="max-threshold" min="2" step="1" value="100" required>
+                        <button type="submit" id="start-game">Start Game</button>
+                    </div>
+                    <p id="setup-error" class="game-error" aria-live="polite"></p>
+                </form>
+
+                <!-- Card 2 - Play: starts hidden (.hidden) and game.js shows it after "Start Game".
+                     #feedback: "too high / too low / you win" message.
+                     #history: previous guesses, colored by result.
+                     #play-again: only appears after winning. -->
+                <div id="guess-section" class="game-card hidden">
+                    <h3>Guess the number between 1 and <span id="threshold-value"></span></h3>
+
+                    <form id="guess-form" novalidate>
+                        <div class="game-row">
+                            <input type="number" id="player-guess" min="1" step="1" aria-label="Your guess" required>
+                            <button type="submit" id="submit-guess">Submit Guess</button>
+                        </div>
+                        <p id="guess-error" class="game-error" aria-live="polite"></p>
+                    </form>
+
+                    <p id="feedback" aria-live="polite"></p>
+                    <p class="game-stats">Attempts: <strong id="attempts">0</strong></p>
+                    <ul id="history" aria-label="Previous guesses"></ul>
+
+                    <button type="button" id="play-again" class="secondary hidden">Play Again</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Interests and contact ===== -->
+        <section class="section reveal" id="contact">
+            <h2 class="section-title">Interests &amp; Contact</h2>
+            <div class="two-col">
+                <!-- Card: personal interests (each one is a mini-card with hover effect) -->
+                <article class="card card-hover">
+                    <h3>Personal Interests</h3>
+                    <ul class="interests">
+                        <li class="card-hover">🚴 Cycling &amp; hiking</li>
+                        <li class="card-hover">🏋️ Gym workouts</li>
+                        <li class="card-hover">⚽ Soccer</li>
+                        <li class="card-hover">✈️ Traveling</li>
+                        <li class="card-hover">🤖 New technologies</li>
+                    </ul>
+                </article>
+
+                <!-- Card: contact. Phone number and email are not published as plain text. -->
+                <article class="card card-hover contact">
+                    <h3>Let's connect</h3>
+                    <ul class="contact-list">
+                        <li><span>Location</span>Montréal, Québec, Canada</li>
+                        <li><span>Website</span><a href="https://jdavid-portfolio.netlify.app/" target="_blank" rel="noopener">jdavid-portfolio.netlify.app</a></li>
+                        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/jose-bermeo-a9830311/" target="_blank" rel="noopener">jose-bermeo-a9830311</a></li>
+                        <li><span>Instagram</span><a href="https://www.instagram.com/jbermeo10/" target="_blank" rel="noopener">@jbermeo10</a></li>
+                        <!-- The email is NOT written in the HTML: main.js builds it when "Show email" is clicked,
+                             so bots that harvest addresses for spam cannot find it. -->
+                        <li><span>Email</span><span class="email-slot" id="email-slot">Hidden from bots 🤖</span></li>
+                    </ul>
+                    <!-- "Show email" reveals the address; then it hides and "Copy email" appears (copies to clipboard).
+                         #copy-status shows "Copied! ✔" for a few seconds. -->
+                    <div class="contact-actions">
+                        <button type="button" class="btn" id="show-email">Show email</button>
+                        <button type="button" class="btn btn-outline hidden" id="copy-email">Copy email</button>
+                        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <!-- <footer>: bottom of the page (copyright, secondary links, credits).
+         The year (#year) is written by main.js, so it updates automatically every year. -->
+    <footer class="site-footer">
+        <p>© <span id="year"></span> José Bermeo · <a href="https://jdavid-portfolio.netlify.app/" target="_blank" rel="noopener">jdavid-portfolio.netlify.app</a></p>
+        <p>Built with HTML, CSS &amp; JavaScript</p>
+    </footer>
+
+    <!-- Floating "back to top" button (bottom-right corner). Invisible at first;
+         main.js shows it once you scroll down more than 500px. -->
+    <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</a>
+
+    <!-- ===== Scripts =====
+         They are placed at the END of <body> on purpose: when the browser reaches this point, all the
+         HTML above already exists, so document.getElementById(...) can find the elements. If they were
+         in the <head> without "defer", they would run before those elements exist and fail.
+         Each file is wrapped in a function (IIFE) so their variables do not clash with each other. -->
+
+    <!-- countdown.js: calculates the time left until January 1st, 2027 (target date − current date),
+         converts it to days/hours/minutes/seconds and updates the bar every second with setInterval.
+         It also writes today's date. When it reaches zero it shows "Happy New Year 2027!". -->
+    <script src="assets/js/countdown.js"></script>
+
+    <!-- game.js: the game. On start it generates a random number between 1 and the chosen maximum
+         (Math.random), validates every guess (whole number, within range, not repeated), answers
+         "too high / too low", counts the attempts, keeps the history and ends when the guess is right. -->
+    <script src="assets/js/game.js"></script>
+
+    <!-- main.js: general page behavior:
+         1) adds the "js" class to <html> (enables the fade-in animations),
+         2) writes the footer year,
+         3) opens/closes the ☰ menu on phones,
+         4) menu shadow and "back to top" button depending on scroll position,
+         5) highlights in the menu the section you are viewing (IntersectionObserver),
+         6) fades in the .reveal sections when they enter the screen,
+         7) animates the career highlight counters,
+         8) shows/hides the achievements of each job,
+         9) reveals and copies the hidden email. -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

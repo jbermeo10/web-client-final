@@ -1,0 +1,914 @@
+/* =========================================================
+   main.css — general styles of the page
+   Contents (in this order, because later rules win ties):
+     1. Base: variables, reset and typography
+     2. Layout: header, navigation, hero, sections, footer,
+        responsive and print rules
+     3. Components: cards, buttons, tags and hover effects
+   The countdown and the game have their own files
+   (countdown.css and game.css).
+   ========================================================= */
+
+/* =========================================================
+   1. BASE — variables, reset and typography
+   ========================================================= */
+
+:root {
+    --bg: #e8ece9;
+    --surface: #ffffff;
+    --surface-alt: #f1f6f3;
+    --surface-hover: #e6f0ec;
+    --text: #263a35;
+    --muted: #5c6f69;
+    --primary: #176b5b;
+    --primary-dark: #0f4f43;
+    --secondary: #145f78;
+    --border: #d4ddd9;
+    --shadow: 0 4px 12px rgba(31, 55, 48, 0.10);
+    --shadow-hover: 0 10px 24px rgba(31, 55, 48, 0.20);
+    --radius: 12px;
+    --countdown-height: 56px;
+    --nav-height: 60px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--countdown-height) + var(--nav-height) + 12px);
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.25;
+}
+
+h3 {
+    margin: 0 0 0.5rem;
+    color: var(--secondary);
+    font-size: 1.1rem;
+}
+
+a {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    margin: 0;
+}
+
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   2. LAYOUT — header, navigation, hero, sections, footer
+   ========================================================= */
+
+/* ---------- Header / navigation (sticky under countdown) ---------- */
+.site-header {
+    position: fixed;
+    top: var(--countdown-height);
+    left: 0;
+    right: 0;
+    z-index: 90;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 200ms ease;
+}
+
+.site-header.scrolled {
+    box-shadow: 0 4px 14px rgba(31, 55, 48, 0.12);
+}
+
+.site-nav {
+    width: min(1100px, 94%);
+    height: var(--nav-height);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Brand: SVG antenna logo + name */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    transition: transform 250ms ease;
+}
+
+.brand:hover .brand-logo {
+    transform: scale(1.12) rotate(-8deg);
+}
+
+.logo-bg   { fill: var(--primary); }
+.logo-dot  { fill: #ffd166; }
+
+.logo-waves,
+.logo-mast {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.logo-w2 {
+    stroke: #ffd166;
+}
+
+/* Waves "transmit" when hovering the logo */
+.brand:hover .logo-w1 { animation: wave 1s ease-in-out infinite; }
+.brand:hover .logo-w2 { animation: wave 1s ease-in-out 0.25s infinite; }
+
+@keyframes wave {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.15; }
+}
+
+.brand-text {
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: normal;
+}
+
+.brand-text strong {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-links a {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+.nav-links a:hover {
+    transform: scale(1.06);
+}
+
+.nav-toggle {
+    display: none;
+    font-size: 1.5rem;
+    background: none;
+    border: 0;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* ---------- Main container ---------- */
+main {
+    width: min(1100px, 94%);
+    margin: 0 auto;
+    padding-top: calc(var(--countdown-height) + var(--nav-height) + 2rem);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.hero-photo img:hover {
+    transform: scale(1.04) rotate(-1deg);
+    box-shadow: var(--shadow-hover);
+}
+
+.hero-greeting {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.hero h1 {
+    margin: 0.2rem 0;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.hero-role {
+    margin: 0 0 1rem;
+    color: var(--primary);
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    margin: 1rem 0;
+    list-style: none;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ---------- Stats strip ---------- */
+.stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* ---------- Sections ---------- */
+.section {
+    margin-top: 3rem;
+}
+
+.section-title {
+    position: relative;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.4rem;
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--primary);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.timeline {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    margin-top: 4rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    background-color: #203a43;
+    color: #d8e6e1;
+}
+
+.site-footer p {
+    margin: 0.25rem 0;
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 860px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+    }
+
+    /* Narrow screens: round, size-limited photo instead of a full-width banner */
+    .hero-photo img {
+        width: min(260px, 70vw);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+        object-position: 50% 75%;
+        border-radius: 50%;
+        border: 5px solid var(--surface-hover);
+    }
+
+    .hero-photo img:hover {
+        transform: scale(1.04);
+    }
+
+    .hero-meta,
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .stats-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+
+    /* Collapsible menu */
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 0.5rem 1rem 1rem;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 8px 16px rgba(31, 55, 48, 0.12);
+        display: none;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    .hero {
+        padding: 1.25rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Print ---------- */
+@media print {
+    .countdown-bar,
+    .site-header,
+    .back-to-top,
+    #game,
+    .hero-actions,
+    .job-toggle,
+    #copy-email,
+    .contact-actions {
+        display: none !important;
+    }
+
+    main {
+        padding-top: 0;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .job-achievements {
+        display: block !important;
+    }
+}
+
+.site-footer a {
+    color: #ffd166;
+}
+
+/* =========================================================
+   3. COMPONENTS — cards, buttons, tags, hover effects
+   ========================================================= */
+
+/* ---------- Cards ---------- */
+.card {
+    padding: 1.25rem 1.5rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card p:first-child {
+    margin-top: 0;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Shade + grow on mouse hover */
+.card-hover {
+    position: relative;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+    .card-hover:hover {
+        background-color: var(--surface-hover);
+        transform: scale(1.02);
+        box-shadow: var(--shadow-hover);
+        z-index: 1;
+    }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.3rem;
+    border: 2px solid var(--primary);
+    border-radius: 999px;
+    background-color: var(--primary);
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    color: #fff;
+}
+
+/* ---------- Ticker (replaces <marquee>) ---------- */
+.ticker {
+    overflow: hidden;
+    padding: 0.5rem 0;
+    border-top: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 25s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-track span {
+    padding: 0 1.25rem;
+    font-weight: bold;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.ticker-track span::before {
+    content: "◆ ";
+    color: var(--primary);
+}
+
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ---------- Stats ---------- */
+.stat {
+    padding: 1.25rem 1rem;
+    text-align: center;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.stat-number,
+.stat-plus {
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.stat p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+}
+
+/* ---------- Skill tags ---------- */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface-alt);
+    font-size: 0.9rem;
+    transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.tags li:hover {
+    background-color: var(--primary);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* ---------- Languages ---------- */
+.language-list {
+    padding: 0;
+    list-style: none;
+}
+
+.language-list li {
+    display: grid;
+    grid-template-columns: 80px 1fr 90px;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+.level {
+    height: 8px;
+    border-radius: 4px;
+    background-color: var(--border);
+    overflow: hidden;
+}
+
+.level span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.language-list small {
+    color: var(--muted);
+}
+
+/* ---------- Experience ---------- */
+.job {
+    border-left: 5px solid var(--primary);
+}
+
+.job-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.job-company {
+    margin: 0;
+    font-weight: bold;
+}
+
+.job-meta {
+    margin: 0;
+    color: var(--muted);
+    text-align: right;
+    font-size: 0.95rem;
+}
+
+.job-meta span {
+    font-weight: bold;
+    color: var(--secondary);
+}
+
+.job-toggle {
+    margin-top: 0.75rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.job-toggle:hover {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+.job-toggle::after {
+    content: " ▾";
+}
+
+.job-toggle[aria-expanded="true"]::after {
+    content: " ▴";
+}
+
+.job-achievements {
+    display: none;
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+}
+
+.job-achievements.open {
+    display: block;
+    animation: fade-in 250ms ease;
+}
+
+.job-achievements li {
+    margin-bottom: 0.35rem;
+}
+
+/* ---------- Education ---------- */
+.edu-list {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.edu p {
+    margin: 0.2rem 0;
+}
+
+/* Current studies: compact full-width card */
+.edu-current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+    border-left: 5px solid #e8590c;
+}
+
+.edu-current-info {
+    flex: 1 1 320px;
+}
+
+.edu-current .edu-years {
+    background-color: #e8590c;
+}
+
+.edu-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.edu-tags {
+    flex: 1 1 300px;
+}
+
+.edu-tags li {
+    font-size: 0.8rem;
+}
+
+/* Current job */
+.job-current {
+    border-left-color: #e8590c;
+}
+
+.badge {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background-color: #e8590c;
+    color: #fff;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 0.7rem;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.job-tags {
+    margin-top: 0.9rem;
+}
+
+.job-tags li {
+    font-size: 0.8rem;
+}
+
+.edu-years {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--secondary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.edu-gpa {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.awards ul {
+    padding-left: 1.25rem;
+}
+
+.awards li {
+    margin-bottom: 0.6rem;
+}
+
+/* ---------- Interests ---------- */
+.interests {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.6rem;
+    padding: 0;
+    list-style: none;
+}
+
+.interests li {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface-alt);
+}
+
+/* ---------- Contact ---------- */
+.contact-list {
+    padding: 0;
+    margin-bottom: 1rem;
+    list-style: none;
+}
+
+.contact-list li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.contact-list li > span:first-child {
+    flex: 0 0 85px;
+    color: var(--muted);
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.email-slot {
+    flex: 1 1 auto;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.email-slot a {
+    font-style: normal;
+}
+
+.copy-status {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 80;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: #fff;
+    font-size: 1.3rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-hover);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    transform: scale(1.15);
+}
+
+/* ---------- Reveal on scroll ---------- */
+/* Only hidden when JavaScript is running (main.js adds .js to <html>) */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media print {
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media screen and (max-width: 520px) {
+    .job-meta {
+        text-align: left;
+    }
+
+    .language-list li {
+        grid-template-columns: 70px 1fr 80px;
+    }
+}

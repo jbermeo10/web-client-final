@@ -1,0 +1,105 @@
+/* =========================================================
+   countdown.css — New Year 2027 countdown (fixed top bar)
+   ========================================================= */
+
+.countdown-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--countdown-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0 1rem;
+    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+    color: #e9f3f0;
+}
+
+.countdown-title {
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.countdown {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.countdown-unit {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    padding: 0.2rem 0.55rem;
+    background-color: rgba(255, 255, 255, 0.10);
+    border-radius: 6px;
+    transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.countdown-unit:hover {
+    transform: scale(1.12);
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.countdown-value {
+    font-family: "Courier New", monospace;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ffd166;
+    min-width: 2ch;
+    text-align: right;
+}
+
+.countdown-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.countdown-date {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+/* Shown when the countdown reaches zero */
+.countdown-bar.celebrate {
+    background: linear-gradient(90deg, #ff6b6b, #ffd166, #06d6a0, #118ab2);
+    background-size: 300% 100%;
+    animation: celebrate 4s linear infinite;
+    color: #1b1b1b;
+}
+
+@keyframes celebrate {
+    from { background-position: 0% 50%; }
+    to   { background-position: 300% 50%; }
+}
+
+@media screen and (max-width: 760px) {
+    .countdown-date {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    .countdown-bar {
+        gap: 0.5rem;
+    }
+
+    .countdown-title {
+        font-size: 0.8rem;
+    }
+
+    .countdown-value {
+        font-size: 1rem;
+    }
+
+    .countdown-label {
+        font-size: 0.6rem;
+    }
+
+    .countdown-unit {
+        padding: 0.15rem 0.35rem;
+    }
+}
