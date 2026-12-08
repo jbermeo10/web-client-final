@@ -1,4 +1,16 @@
-# José Bermeo — Personal Website
+# Final Project — Web Client Development I
+
+## José Bermeo — Personal Website
+
+**GitHub repository:** [https://github.com/jbermeo10/web-client-final](https://github.com/jbermeo10/web-client-final)
+
+**GitHub Pages (live site):** [https://jbermeo10.github.io/web-client-final/](https://jbermeo10.github.io/web-client-final/)
+
+Clone URL (copy and paste):
+
+```
+https://github.com/jbermeo10/web-client-final.git
+```
 
 Final project for **Web Client Development I** at LaSalle College, Montréal.
 
